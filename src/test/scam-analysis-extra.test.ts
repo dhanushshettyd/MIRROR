@@ -4,7 +4,8 @@ import { analyzeMessage } from "@/lib/scam-analysis";
 
 const FIXED_DATE = new Date("2026-01-01T00:00:00.000Z");
 
-const ids = (message: string) => analyzeMessage(message, FIXED_DATE).findings.map((finding) => finding.id);
+const ids = (message: string) =>
+  analyzeMessage(message, FIXED_DATE).findings.map((finding) => finding.id);
 
 describe("analyzer edge cases", () => {
   it("handles empty input without errors and without claiming safety", () => {
@@ -34,7 +35,9 @@ describe("analyzer edge cases", () => {
   });
 
   it("matches cues regardless of letter case", () => {
-    expect(ids("URGENT: SHARE YOUR OTP")).toEqual(expect.arrayContaining(["urgency", "credentials"]));
+    expect(ids("URGENT: SHARE YOUR OTP")).toEqual(
+      expect.arrayContaining(["urgency", "credentials"]),
+    );
   });
 
   it("never lets the score exceed 100, even when every cue is present", () => {
@@ -59,9 +62,14 @@ describe("analyzer detection and objectives", () => {
   });
 
   it("recognizes an advance-fee style offer as payment fraud", () => {
-    const result = analyzeMessage("You've won a free prize! Send a processing fee to claim it.", FIXED_DATE);
+    const result = analyzeMessage(
+      "You've won a free prize! Send a processing fee to claim it.",
+      FIXED_DATE,
+    );
 
-    expect(result.findings.map((finding) => finding.id)).toEqual(expect.arrayContaining(["offer", "financial"]));
+    expect(result.findings.map((finding) => finding.id)).toEqual(
+      expect.arrayContaining(["offer", "financial"]),
+    );
     expect(result.objective).toContain("payment or financial fraud");
     expect(result.risk).toBe("Medium");
   });
@@ -74,7 +82,8 @@ describe("analyzer detection and objectives", () => {
   });
 
   it("only reports evidence that really appears in the message", () => {
-    const text = "Your bank account will be suspended. Act now: share your OTP at https://example.invalid";
+    const text =
+      "Your bank account will be suspended. Act now: share your OTP at https://example.invalid";
     const result = analyzeMessage(text, FIXED_DATE);
 
     expect(result.findings.length).toBeGreaterThan(0);
@@ -96,9 +105,10 @@ describe("attack reconstruction and recommendations", () => {
   });
 
   it("links an extraction stage to real evidence when a cue is present", () => {
-    const extraction = analyzeMessage("Share your OTP at https://example.invalid", FIXED_DATE).stages.find(
-      (stage) => stage.id === "extraction",
-    );
+    const extraction = analyzeMessage(
+      "Share your OTP at https://example.invalid",
+      FIXED_DATE,
+    ).stages.find((stage) => stage.id === "extraction");
 
     expect(extraction?.status).toBe("suspected");
     expect(extraction?.evidence.toLowerCase()).toBe("otp");

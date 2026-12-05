@@ -17,8 +17,12 @@ export function PageHeading({
   return (
     <div className="mb-9 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
       <div className="max-w-3xl">
-        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.1em] text-primary">{eyebrow}</p>
-        <h1 className="text-2xl font-semibold leading-tight text-foreground sm:text-3xl">{title}</h1>
+        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.1em] text-primary">
+          {eyebrow}
+        </p>
+        <h1 className="text-2xl font-semibold leading-tight text-foreground sm:text-3xl">
+          {title}
+        </h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">{description}</p>
       </div>
       {action && <div className="shrink-0">{action}</div>}
@@ -34,11 +38,19 @@ export function RiskBadge({ risk }: { risk: RiskLevel }) {
         ? "border-warning/30 bg-warning/15 text-warning-foreground"
         : "border-success/20 bg-success/10 text-success";
 
-  return <Badge variant="outline" className={style}>{risk} risk</Badge>;
+  return (
+    <Badge variant="outline" className={style}>
+      {risk} risk
+    </Badge>
+  );
 }
 
 export function DemoBadge() {
-  return <Badge variant="outline" className="border-info/20 bg-info/10 text-info">Sample data</Badge>;
+  return (
+    <Badge variant="outline" className="border-info/20 bg-info/10 text-info">
+      Sample data
+    </Badge>
+  );
 }
 
 export function SectionHeading({ title, detail }: { title: string; detail?: string }) {

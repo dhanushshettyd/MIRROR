@@ -81,10 +81,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "MIRROR — Social Engineering Safety" },
-      { name: "description", content: "A private educational workspace for recognizing social-engineering cues and practising safer responses." },
+      {
+        name: "description",
+        content:
+          "A private educational workspace for recognizing social-engineering cues and practising safer responses.",
+      },
       { name: "author", content: "MIRROR" },
       { property: "og:title", content: "MIRROR — Social Engineering Safety" },
-      { property: "og:description", content: "Recognize message cues and practise safer responses in MIRROR’s private educational workspace." },
+      {
+        property: "og:description",
+        content:
+          "Recognize message cues and practise safer responses in MIRROR’s private educational workspace.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

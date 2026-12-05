@@ -90,7 +90,9 @@ export function AppShell({ children }: { children: ReactNode }) {
             <ShieldCheck className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
             <div>
               <p className="text-xs font-semibold text-foreground">Private demo mode</p>
-              <p className="mt-1 text-xs leading-5 text-muted-foreground">Messages stay in this browser session.</p>
+              <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                Messages stay in this browser session.
+              </p>
             </div>
           </div>
         </div>
@@ -112,7 +114,9 @@ export function AppShell({ children }: { children: ReactNode }) {
               </Button>
               <div className="min-w-0">
                 <p className="truncate text-sm font-semibold text-foreground">{currentPage}</p>
-                <p className="mt-0.5 hidden text-xs text-muted-foreground sm:block">Social engineering awareness</p>
+                <p className="mt-0.5 hidden text-xs text-muted-foreground sm:block">
+                  Social engineering awareness
+                </p>
               </div>
             </div>
             <div className="flex items-center gap-2">
@@ -126,7 +130,9 @@ export function AppShell({ children }: { children: ReactNode }) {
                 aria-label="About this demo"
                 title="About this demo"
                 onClick={() =>
-                  toast.info("MIRROR uses local, rule-based examples. Results are indicative and may be incorrect.")
+                  toast.info(
+                    "MIRROR uses local, rule-based examples. Results are indicative and may be incorrect.",
+                  )
                 }
               >
                 <BadgeHelp />
@@ -147,7 +153,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         <main className="mx-auto w-full max-w-[1440px] px-5 py-7 sm:px-9 sm:py-10 xl:px-12 xl:py-12">
           {children}
           <footer className="mt-12 border-t border-border py-5 text-center text-xs leading-5 text-muted-foreground">
-            MIRROR is an educational demo, not a guarantee of fraud detection. Never enter real passwords, one-time codes, PINs, or payment details.
+            MIRROR is an educational demo, not a guarantee of fraud detection. Never enter real
+            passwords, one-time codes, PINs, or payment details.
           </footer>
         </main>
       </div>

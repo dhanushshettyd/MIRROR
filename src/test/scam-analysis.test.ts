@@ -15,7 +15,9 @@ describe("local message analysis", () => {
     expect(result.findings.map((finding) => finding.id)).toEqual(
       expect.arrayContaining(["fear", "authority", "urgency", "credentials", "links"]),
     );
-    expect(result.recommendations.some((action) => action.includes("Never share an OTP"))).toBe(true);
+    expect(result.recommendations.some((action) => action.includes("Never share an OTP"))).toBe(
+      true,
+    );
     expect(result.explanation).toContain("do not prove");
   });
 
