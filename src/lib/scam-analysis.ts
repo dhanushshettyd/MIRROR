@@ -47,7 +47,7 @@ const rules: PatternRule[] = [
     weight: 16,
     explanation: "A deadline can push people to act before they have time to verify the sender.",
     pattern:
-      /\b(?:immediately|urgent(?:ly)?|act now|right now|within\s+(?:\d+|one|two|three)\s+(?:minutes?|hours?)|today only|last chance|expires? today|do not delay)\b/i,
+      /\b(?:immediately|urgent(?:ly)?|act now|right now|(?:within|in)\s+(?:\d+|one|two|three)\s+(?:minutes?|hours?)|today only|last chance|final (?:notice|warning)|expires? today|do not delay|without delay)\b/i,
   },
   {
     id: "fear",
@@ -55,7 +55,7 @@ const rules: PatternRule[] = [
     weight: 17,
     explanation: "Threats of loss or punishment can make a request feel impossible to question.",
     pattern:
-      /\b(?:suspend(?:ed|ing)?|blocked|freeze(?:d)?|arrest(?:ed)?|warrant|legal action|criminal case|penalt(?:y|ies)|account will close|lose access)\b/i,
+      /\b(?:suspend(?:ed|ing)?|blocked|freeze(?:d)?|arrest(?:ed)?|warrant|legal action|criminal case|penalt(?:y|ies)|account will close|lose access|disconnect(?:ed|ion)?|deactivat(?:e|ed|ion)|permanently (?:closed|blocked)|money laundering|narcotics|illegal parcel|fir (?:has been|will be) (?:registered|filed)|kyc (?:has |is |was )?(?:expired|pending|incomplete|not updated|invalid))\b/i,
   },
   {
     id: "authority",
@@ -64,7 +64,7 @@ const rules: PatternRule[] = [
     explanation:
       "Invoking an institution or official role is not proof that the sender represents it.",
     pattern:
-      /\b(?:your bank|bank security|government|police|tax department|court|customs|immigration|official notice|support team|account security)\b/i,
+      /\b(?:your bank|bank security|government|police|tax department|income tax|court|customs|immigration|official notice|support team|account security|cbi|trai|rbi|enforcement directorate|narcotics (?:control )?bureau|cyber ?crime|telecom (?:department|authority)|courier (?:company|service)|fedex|dhl|dtdc|blue ?dart)\b/i,
   },
   {
     id: "emotional",
@@ -81,7 +81,7 @@ const rules: PatternRule[] = [
     weight: 18,
     explanation: "Requests to send money or pay a fee deserve independent verification first.",
     pattern:
-      /\b(?:transfer|send|pay|payment|wire|gift card|crypto(?:currency)?|upfront fee|processing fee|deposit|bank details|money)\b/i,
+      /\b(?:transfer|send|pay|payment|wire|gift card|crypto(?:currency)?|upfront fee|processing fee|deposit|bank details|money|upi|paytm|phonepe|google pay|gpay|neft|imps|rtgs|safe account|secure account|registration fee|clearance fee|customs duty|verification amount)\b/i,
   },
   {
     id: "links",
@@ -97,7 +97,7 @@ const rules: PatternRule[] = [
     explanation:
       "One-time codes, passwords, and PINs should never be shared with a caller or message sender.",
     pattern:
-      /\b(?:otp|one[- ]time (?:code|password)|verification code|password|passcode|pin|cvv|security code|login code|recovery code)\b/i,
+      /\b(?:otp|one[- ]time (?:code|password)|verification code|password|passcode|pin|mpin|m-pin|cvv|security code|login code|recovery code|aadhaar (?:number|card|otp)|pan (?:number|card)|card number)\b/i,
   },
   {
     id: "offer",
@@ -106,7 +106,7 @@ const rules: PatternRule[] = [
     explanation:
       "Guaranteed returns, unusually high pay, or effortless rewards can be used to attract a quick response.",
     pattern:
-      /\b(?:guaranteed (?:profit|returns?|income)|earn \$?\d+[\d,]* (?:a|per) (?:day|week|month)|risk[- ]free|free prize|you(?:'|’)ve won|high[- ]paying job|no experience required)\b/i,
+      /\b(?:guaranteed (?:profit|returns?|income)|earn (?:\$|rs\.?\s?|₹\s?|inr\s?)?\d+[\d,]* (?:a|per) (?:day|week|month)|risk[- ]free|free prize|you(?:'|’)ve won|lottery|lucky draw|high[- ]paying job|no experience required|work from home|part[- ]time job|task[- ]based (?:job|work)|like and earn)\b/i,
   },
 ];
 

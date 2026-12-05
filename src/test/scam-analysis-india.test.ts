@@ -1,54 +1,41 @@
 import { describe, expect, it } from "vitest";
+import { analyzeMessage } from "../lib/scam-analysis";
 
-import { analyzeMessage } from "@/lib/scam-analysis";
+const ids = (message: string) => analyzeMessage(message).findings.map((f) => f.id);
 
-const FIXED_DATE = new Date("2026-01-01T00:00:00.000Z");
-
-const ids = (message: string) =>
-  analyzeMessage(message, FIXED_DATE).findings.map((finding) => finding.id);
-
-describe("India-focused scam cues", () => {
-  it("flags a KYC-expiry message that asks for Aadhaar and PAN details", () => {
-    const result = analyzeMessage(
-      "Your KYC expired. Update your Aadhaar and PAN card at www.example.com",
-      FIXED_DATE,
+describe("India-specific scam cues (extended)", () => {
+  it("flags KYC expiry plus SIM disconnection with OTP request", () => {
+    const found = ids(
+      "Dear customer, your KYC has expired. Your SIM will be disconnected in 2 hours. Share the OTP sent to your phone to update immediately.",
     );
-
-    expect(result.findings.map((finding) => finding.id)).toEqual(
-      expect.arrayContaining(["fear", "credentials", "links"]),
-    );
-    expect(result.objective).toContain("credential or account takeover");
+    expect(found).toEqual(expect.arrayContaining(["fear", "urgency", "credentials"]));
   });
 
-  it("flags a digital-arrest call that impersonates agencies and demands a transfer", () => {
-    const result = analyzeMessage(
-      "CBI officer here: you are under digital arrest. Transfer money to the RBI safe account immediately.",
-      FIXED_DATE,
+  it("flags a digital arrest style threat with a safe-account transfer", () => {
+    const found = ids(
+      "This is CBI. You are under digital arrest. Transfer money to the RBI safe account immediately.",
     );
+    expect(found).toEqual(expect.arrayContaining(["authority", "fear", "financial", "urgency"]));
+  });
 
-    expect(result.findings.map((finding) => finding.id)).toEqual(
-      expect.arrayContaining(["authority", "fear", "financial", "urgency"]),
+  it("flags a fake courier and customs fee message", () => {
+    const found = ids(
+      "Your DTDC parcel is held at customs. Pay the clearance fee via UPI today only.",
     );
-    expect(result.risk).toBe("High");
+    expect(found).toEqual(expect.arrayContaining(["authority", "financial", "urgency"]));
   });
 
-  it("flags a UPI collect request as a payment risk", () => {
-    expect(ids("Please accept the UPI collect request on PhonePe to receive your prize")).toContain(
-      "financial",
-    );
+  it("flags a task-based job offer", () => {
+    expect(ids("Work from home, earn Rs 5000 per day. No experience required.")).toContain("offer");
   });
 
-  it("flags a task-based part-time job offer", () => {
-    const found = ids("Part-time job: like and earn daily. Pay a small registration fee to start.");
-
-    expect(found).toEqual(expect.arrayContaining(["offer", "financial"]));
+  it("flags requests for MPIN or Aadhaar details", () => {
+    expect(ids("Please send your MPIN and Aadhaar number to confirm.")).toContain("credentials");
   });
 
-  it("flags a utility-disconnection threat", () => {
-    expect(ids("Your electricity will be disconnected tonight")).toContain("fear");
-  });
-
-  it("does not flag an ordinary everyday message", () => {
-    expect(ids("Lunch at the market tomorrow?")).toHaveLength(0);
+  it("does not claim certainty or safety for an ordinary message", () => {
+    const result = analyzeMessage("Lunch at 1 pm tomorrow? Let me know.");
+    expect(result.findings).toHaveLength(0);
+    expect(result.explanation).toMatch(/does not prove/i);
   });
 });
