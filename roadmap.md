@@ -1,0 +1,7 @@
+- [x] Integrate MIRROR's five views, shared navigation, and local-only analysis state.
+- [x] Include labeled demo activity, evidence-linked reconstruction, fictional decision practice, and safe scripted roleplay.
+- [x] Add route-specific metadata and replace the starter page.
+- [x] Apply the requested calm, light bank/health visual direction through the shared theme and spacing.
+- [x] Run the focused analyzer and routing tests.
+- [x] Verify navigation and primary flows in desktop and mobile browsers.
+- [x] Finalize migration status, check diagnostics, and commit the completed work.
